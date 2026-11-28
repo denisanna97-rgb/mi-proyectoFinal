@@ -1,0 +1,7 @@
+{
+  "name": "Dulzuras-Caseras",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
