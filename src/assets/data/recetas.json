@@ -47,7 +47,7 @@
         "id":3,
         "nombre":"Budin de Naranja", 
         "categoría":"nuevas",
-        "imagen":"assets/img/tortas/torta-marmolada.jpg",
+        "imagen":"assets/img/tortas/budin-de-naranja.jpg",
         "tiempo de cocción": "40min",
         "ingredientes":[
             "1 naranja",
