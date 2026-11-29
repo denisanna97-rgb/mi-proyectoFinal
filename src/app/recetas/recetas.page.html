@@ -24,7 +24,7 @@
 </div>
 
 <div *ngIf="!cargando && !error">
-  <ion-card *ngFor="let receta of recetas">
+  <ion-card *ngFor="let receta of recetas" (click)="verDetalle(receta)" button="true">
     <img [src]="receta.imagen" [alt]="receta.nombre">
     <ion-card-header>
       <ion-card-title>{{ receta.nombre }}</ion-card-title>
