@@ -1,0 +1,34 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-title> {{ receta.nombre }} </ion-title>
+        <ion-buttons slot="end">
+            <ion-button (click)="cerrar">Cerrar</ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+    
+    <img [src]="receta.imagen" [receta]="receta.nombre" style="width: 100%; border-radius: 12px;">
+
+    <p><strong>Tiempo:</strong> {{ receta.tiempo }}</p>
+    <p><strong>Categoria</strong> {{ receta.categoria }}</p>
+
+    <ion-text>
+        <h2>Ingredientes</h2>
+    </ion-text>
+    <ion-list>
+        <ion-item *ngFor="let ingrediente for receta.Ingredientes">
+            <ion-label>{{ ingrediente }} </ion-label>
+        </ion-item>
+    </ion-list>
+
+    <ion-text>
+        <h2>Preparación</h2>
+    </ion-text>
+    <ion-list>
+        <ion-item *ngFor="let paso of receta.preparacion; let i = index">
+            <ion-label><strong> {{ i + 1 }}</strong> {{ paso }} </ion-label>
+        </ion-item>
+    </ion-list>
+</ion-content>
