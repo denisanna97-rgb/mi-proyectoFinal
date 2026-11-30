@@ -1,5 +1,7 @@
 import { Component, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ModalController } from '@ionic/angular';
+import { DetalleRecetaComponent } from '../components/detalle-receta/detalle-receta.component';
 import { 
   IonHeader, IonToolbar, IonTitle, IonContent,
   IonCard, IonCardHeader, IonCardTitle, IonCardContent,
@@ -24,13 +26,17 @@ export class RecetasPage implements OnInit {
   cargando = true;
   error = '';
 
-  constructor(private recetasService: RecetasService) {}
+  constructor(
+    private recetasService: RecetasService,
+    private modalCtrl: ModalController
+  ) {}
 
   ngOnInit() {
     this.cargarRecetas();
   }
 
   cargarRecetas() {
+    console.log('Iniciando carga de recetas');
     this.cargando = true;
     this.error = '';
 
@@ -44,5 +50,13 @@ export class RecetasPage implements OnInit {
         this.cargando = false;
       }
     });
+  }
+
+  async verDetalle(receta: Receta) {
+    const modal = await this.modalCtrl.create({
+      component: DetalleRecetaComponent,
+      componentProps: { receta }
+    });
+    await modal.present();
   }
 }
