@@ -23,12 +23,13 @@
         </ion-item>
     </ion-list>
 
+
     <ion-text>
-        <h2>Preparación</h2>
+        <h2>Preparacion</h2>
     </ion-text>
     <ion-list>
-        <ion-item *ngFor="let paso of receta.preparacion; let i = index">
-            <ion-label><strong> {{ i + 1 }}</strong> {{ paso }} </ion-label>
-        </ion-item>
+       <div *ngFor="let paso of receta.preparacion; let i = index">
+        <p><strong>{{ i + 1 }}.</strong>{{ paso }}</p>
+       </div>
     </ion-list>
 </ion-content>
