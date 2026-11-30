@@ -13,7 +13,7 @@
             "2 tazas de harina leudante",
             "1 cucharada de esencia de vainilla"
         ],
-        "Preparacion": [
+        "preparacion": [
             "En un bowl, batimos el azucar con el huevo y con la esencia hasta lograr que quede espumoso",
             "Agregamos la leche y el aceite seguimos removiendolo hasta que se unan completamente",
             "Luego se agregan 2 tazas de harina tamizadas usando con una espatula para que se siga removiendose",
@@ -35,7 +35,7 @@
             "2 tazas de harina leudante",
             "1 taza de leche"
         ],
-        "Preparacion": [
+        "preparacion": [
             "En un bowl, batimos el azucar con el huevo y con la esencia hasta lograr que quede espumoso",
             "Agregamos el aceite con la leche y seguimos batiendolo",
             "Ponemos las 2 tazas de harina tamizadas y lo mezclamos con una espatula",
@@ -57,7 +57,7 @@
             "1/2 taza de aceite",
             "2 tazas de harina leudante"
         ],
-        "Preparacion": [
+        "preparacion": [
             "En una licuadora ponemos la naranja, los huevos, el azucar y el aceite para que pueda integrarse todo de manera mas rapida",
             "En un bowl agregamos la harina para que luego de lo que esta en la licuadora lo mezclamos con una espatula. No mezclarlo demasiado",
             "Luego pasamos en alguna budinera o bandeja aceitada y enharinada toda la mezcla",
