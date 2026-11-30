@@ -7,18 +7,18 @@
         "tiempo": "45min",
         "ingredientes": [
             "2 huevos",
-            "1 taza de azúcar",
+            "1 taza de azucar",
             "1/2 taza de aceite",
             "1 taza de leche", 
             "2 tazas de harina leudante",
             "1 cucharada de esencia de vainilla"
         ],
         "Preparacion": [
-            "En un bowl, batimos el azúcar con el huevo y con la esencia hasta lograr que quede espumoso",
+            "En un bowl, batimos el azucar con el huevo y con la esencia hasta lograr que quede espumoso",
             "Agregamos la leche y el aceite seguimos removiendolo hasta que se unan completamente",
-            "Luego se agregan 2 tazas de harina tamizadas usando con una espátula para que se siga removiendose",
-            "Poner la mezcla en una bandeja aceitada y enharinada, y llevarlo al horno precalentado a 180° por 45min",
-            "Chequear el budin con algún palito de madera, que al pinchar debe de salir seco. Sacarlo y a disfrutar"
+            "Luego se agregan 2 tazas de harina tamizadas usando con una espatula para que se siga removiendose",
+            "Poner la mezcla en una bandeja aceitada y enharinada, y llevarlo al horno precalentado a 180 grados por 45min",
+            "Chequear el budin con algun palito de madera, que al pinchar debe de salir seco. Sacarlo y a disfrutar"
         ]
     },
     {
@@ -29,18 +29,19 @@
         "tiempo": "45min",
         "ingredientes":[
             "4 huevos",
-            "1 taza de azúcar",
+            "1 taza de azucar",
             "1 cucharada de esencia de vainilla",
             "1/2 taza de aceite",
             "2 tazas de harina leudante",
             "1 taza de leche"
         ],
         "Preparacion": [
-            "En un bowl, batimos el azúcar con el huevo y con la esencia hasta lograr que quede espumoso",
+            "En un bowl, batimos el azucar con el huevo y con la esencia hasta lograr que quede espumoso",
             "Agregamos el aceite con la leche y seguimos batiendolo",
-            "Ponemos las 2 tazas de harina tamizadas y lo mezclamos con una espátula",
+            "Ponemos las 2 tazas de harina tamizadas y lo mezclamos con una espatula",
             "Por ultimo pasamos en alguna budinera o bandeja aceitada y enharinada",
-            "Ponemos la bandeja dentro del horno precalentado a 180° por 45m. Lo chequeamos con algun palito de manera y si sale seco ya está listo"    
+            "Ponemos la bandeja dentro del horno precalentado a 180 grados por 45m", 
+            "Lo chequeamos con algun palito de manera y si sale seco ya esta listo"    
         ]
     },
     {
@@ -52,15 +53,15 @@
         "ingredientes":[
             "1 naranja",
             "4 huevos",
-            "1 taza de azúcar",
+            "1 taza de azucar",
             "1/2 taza de aceite",
             "2 tazas de harina leudante"
         ],
         "Preparacion": [
-            "En una licuadora ponemos la naranja, los huevos, el azúcar y el aceite para que pueda integrarse todo de manera más rápida",
-            "En un bowl agregamos la harina para que luego de lo que está en la licuadora lo mezclamos con una espátula. No mezclarlo demasiado",
+            "En una licuadora ponemos la naranja, los huevos, el azucar y el aceite para que pueda integrarse todo de manera mas rapida",
+            "En un bowl agregamos la harina para que luego de lo que esta en la licuadora lo mezclamos con una espatula. No mezclarlo demasiado",
             "Luego pasamos en alguna budinera o bandeja aceitada y enharinada toda la mezcla",
-            "Le llevamos al horno precalentado por 180° a 40min. Siempre chequearlo con algún palito de madera y a disfrutarlo"
+            "Le llevamos al horno precalentado por 180 grados a 40min. Siempre chequearlo con algun palito de madera y a disfrutarlo"
         ]
     }
 ]
