@@ -22,6 +22,7 @@ export class RecetasService {
     constructor(private http: HttpClient) {}
 
     getRecetas(): Observable<Receta[]> {
+        console.log('URL recetas:', this.apiUrl);
         return this.http.get<Receta[]>(this.apiUrl);
     }
 }
