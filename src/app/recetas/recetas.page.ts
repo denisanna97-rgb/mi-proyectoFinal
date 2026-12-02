@@ -1,11 +1,12 @@
-import { Component, OnInit, Signal, signal} from '@angular/core';
+import { Component, OnInit, signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { 
   IonHeader, IonToolbar, IonTitle, IonContent,
   IonCard, IonCardHeader, IonCardTitle, IonCardContent,
-  IonChip, IonText
+  IonChip, IonText, IonButton, ModalController
 } from '@ionic/angular';
 import { RecetasService, Receta } from '../services/recetas.service';
+import { DetalleRecetaComponent } from '../components/detalle-receta/detalle-receta.component';
 
 @Component({
   selector: 'app-recetas',
@@ -16,14 +17,17 @@ import { RecetasService, Receta } from '../services/recetas.service';
     CommonModule,
     IonHeader, IonToolbar, IonTitle, IonContent, 
     IonCard, IonCardHeader, IonCardTitle, IonCardContent,
-    IonText, IonChip
+    IonText, IonChip, IonButton
   ],
 })
 export class RecetasPage implements OnInit {
   recetas = signal<Receta[]>([]);
   error = signal('');
 
-  constructor(private recetasService: RecetasService) {}
+  constructor(
+    private recetasService: RecetasService,
+    private modalCtrl: ModalController
+  ) {}
 
   ngOnInit() {
     this.recetasService.getRecetas().subscribe({
@@ -34,5 +38,13 @@ export class RecetasPage implements OnInit {
         this.error.set('No se pueden cargar las recetas');
       }
     });
+  }
+
+  async abrirDetalle(receta: Receta) {
+    const modal = await this.modalCtrl.create({
+      component: DetalleRecetaComponent,
+      componentProps: { receta }
+    });
+    await modal.present();
   }
 }
