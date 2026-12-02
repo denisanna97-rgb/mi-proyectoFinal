@@ -1,15 +1,49 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Categorias </ion-title>
+    <ion-title>Categorias</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Categorias</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <ion-segment [value]="filtro()" (ionChange)="cambiarFiltro($event)" class="ion-padding">
+    <ion-segment-button value="todas">
+      <ion-label>Todas</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="conocida">
+      <ion-label>Conocidas</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="nueva">
+      <ion-label>Nuevas</ion-label>
+    </ion-segment-button>
+  </ion-segment>
 
-  <app-explore-container name="Categorias page"></app-explore-container>
+  <div *ngIf="cargando()" class="ion-text-center is-padding">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ion-text color="danger" *ngIf="error()" class="ion-padding">
+    <p>{{ error() }}</p>
+  </ion-text>
+
+  <ion-card *ngFor="let receta of filtradas()">
+    <img [src]="receta.imagen" [alt]="receta.nombre">
+    <ion-card-header>
+      <ion-card-title>{{ receta.nombre }}</ion-card-title>
+    </ion-card-header> 
+    <ion-card-content>
+      <ion-chip [color]="receta.categoria === 'nueva' ? 'success' : 'medium'">
+        {{ receta.categoria === 'conocida' ? 'Conocida' : 'Nueva'}}
+      </ion-chip>
+      <p><strong>Tiempo:</strong> {{ receta.tiempo }}</p>
+
+      <ion-button expand="block" (click)="abrirDetalle(receta)">
+        Ver receta
+      </ion-button>
+
+      <ion-button expand="block", [disabled]="favoritosService.esFavorito(receta.id)" (click)="agregarFavorito(receta.id)">
+        <ion-icon slot="start" [name]="favoritosService.esFavorito(receta.id) ? 'heart' : 'heart-outline'"></ion-icon>
+        {{ favoritosService.esFavorito(receta.id) ? 'Ya está en favoritos' : 'Agregar a favoritos' }}
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
