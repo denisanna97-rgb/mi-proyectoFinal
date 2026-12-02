@@ -1,33 +1,23 @@
-<ion-header [translucent]="true">
+﻿<ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Recetas </ion-title>
+    <ion-title>Recetas</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Recetas</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <ion-content [fullscreen]="true">
+    <ion-text color="danger" *ngIf="error()" class="ion-padding">
+      <p>{{ error() }}</p>
+    </ion-text>
 
-<div *ngIf="error" class="ion-text-center ion-padding">
-  <ion-text color="danger">
-    <p>{{ error }}</p>
-  </ion-text>
-  <ion-button (click)="cargarRecetas()">Reintentar</ion-button>
-</div>
-
-<div *ngIf="!cargando && !error">
-  <ion-card *ngFor="let receta of recetas" (click)="verDetalle(receta)" button="true">
-    <img [src]="receta.imagen" [alt]="receta.nombre">
-    <ion-card-header>
-      <ion-card-title>{{ receta.nombre }}</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-chip>{{ receta.categoria }}</ion-chip>
-      <p><strong>Tiempo:</strong> {{ receta.tiempo }} </p>
-    </ion-card-content>
-  </ion-card>
-</div>
+    <ion-card *ngFor="let receta of recetas()">
+      <img [src]="receta.imagen" [alt]="receta.nombre">
+      <ion-card-header>
+        <ion-card-title>{{ receta.nombre }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-chip>{{ receta.categoria }}</ion-chip>
+        <p><strong>Tiempo:</strong> {{ receta.tiempo }}</p>
+      </ion-card-content>
+    </ion-card>
+  </ion-content>
 
