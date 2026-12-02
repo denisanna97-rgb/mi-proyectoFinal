@@ -17,6 +17,10 @@
       <ion-card-content>
         <ion-chip>{{ receta.categoria }}</ion-chip>
         <p><strong>Tiempo:</strong> {{ receta.tiempo }}</p>
+
+        <ion-button expand="block" (click)="abrirDetalle(receta)">
+          Ver receta
+        </ion-button>
       </ion-card-content>
     </ion-card>
   </ion-content>
