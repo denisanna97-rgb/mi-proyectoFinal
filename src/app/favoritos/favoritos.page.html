@@ -1,15 +1,40 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Favoritos </ion-title>
+    <ion-title>Favoritos</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Favoritos</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div *ngIf="cargando()" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
 
-  <app-explore-container name="Favoritos page"></app-explore-container>
+  <ion-text color="danger" *ngIf="error()" class="ion-padding">
+    <p>{{ error() }}</p>
+  </ion-text>
+
+  <ion-text *ngIf="!cargando() && favoritas().length === 0" class="ion-padding">
+    <p>Todavía no tienes recetas favoritas. Agrega una desde la pestaña Categorias.</p>
+  </ion-text>
+
+  <ion-list *ngIf="favoritas().length > 0">
+    <ion-item *ngFor="let receta of favoritas()">
+      <ion-thumbnail slot="start">
+        <img [src]="receta.imagen" alt="receta.nombre">
+      </ion-thumbnail> 
+
+  <ion-label>
+    <h2>{{ receta.nombre }}</h2>
+    <p>{{ receta.categoria }} . {{ receta.tiempo }}</p>
+  </ion-label>
+
+  <ion-button fill="clear" (click)="abrirDetalle(receta)">
+    Ver 
+  </ion-button>
+
+  <ion-button color="danger" fill="clear" (click)="quitar(receta.id)" arial-label="Quitar de favoritos">
+    <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
 </ion-content>
