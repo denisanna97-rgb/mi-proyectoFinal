@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { 
   IonHeader, IonToolbar, IonTitle, IonContent,
   IonCard, IonCardHeader, IonCardTitle, IonCardContent,
-  IonChip, IonText, IonButton, ModalController
+  IonChip, IonText, IonButton, ModalController, IonSpinner
 } from '@ionic/angular';
 import { RecetasService, Receta } from '../services/recetas.service';
 import { DetalleRecetaComponent } from '../components/detalle-receta/detalle-receta.component';
@@ -17,12 +17,13 @@ import { DetalleRecetaComponent } from '../components/detalle-receta/detalle-rec
     CommonModule,
     IonHeader, IonToolbar, IonTitle, IonContent, 
     IonCard, IonCardHeader, IonCardTitle, IonCardContent,
-    IonText, IonChip, IonButton
+    IonText, IonChip, IonButton, IonSpinner
   ],
 })
 export class RecetasPage implements OnInit {
   recetas = signal<Receta[]>([]);
   error = signal('');
+  cargando = signal(true);
 
   constructor(
     private recetasService: RecetasService,
@@ -33,9 +34,11 @@ export class RecetasPage implements OnInit {
     this.recetasService.getRecetas().subscribe({
       next: (data) => {
         this.recetas.set(data);
+        this.cargando.set(false);
       },
       error: () => {
         this.error.set('No se pueden cargar las recetas');
+        this.cargando.set(false);
       }
     });
   }
