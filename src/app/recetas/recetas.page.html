@@ -5,6 +5,10 @@
 </ion-header>
 
   <ion-content [fullscreen]="true">
+    <div *ngIf="cargando()" class="ion-text-center ion-padding">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+    
     <ion-text color="danger" *ngIf="error()" class="ion-padding">
       <p>{{ error() }}</p>
     </ion-text>
