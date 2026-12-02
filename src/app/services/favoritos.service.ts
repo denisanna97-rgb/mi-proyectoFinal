@@ -3,7 +3,7 @@ import { Injectable, signal } from "@angular/core";
 @Injectable({
     providedIn: 'root'
 })
-export class FavoritosPage {
+export class FavoritosService {
     private readonly storageKey = 'favoritos';
     favoritos = signal<number[]>(this.leer());
 
